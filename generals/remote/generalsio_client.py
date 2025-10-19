@@ -34,7 +34,7 @@ class GeneralsIOClient(SimpleClient):
     GeneralsIO lobby.
     """
 
-    def __init__(self, agent: Agent, user_id: str, public_server: bool = False):
+    def __init__(self, agent: Agent, user_id: str, public_server: bool = True):
         super().__init__()
         self.public_server = public_server
         self.user_id = user_id
@@ -46,8 +46,10 @@ class GeneralsIOClient(SimpleClient):
         self._score_losses = 0
         self.bot_key = "sd09fjd203i0ejwi_changeme"
 
-        self.connect(PUBLIC_ENDPOINT if public_server else BOT_ENDPOINT)
-        print("Connected to server!")
+        endpoint = PUBLIC_ENDPOINT if public_server else BOT_ENDPOINT
+
+        self.connect(endpoint)
+        print(f"Connected to server {endpoint}!")
 
     @property
     def queue_id(self):
